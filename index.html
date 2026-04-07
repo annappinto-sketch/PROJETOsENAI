@@ -1,0 +1,256 @@
+HTML
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App TEA - Lazer Adaptado</title>
+    <style>
+        :root {
+            --azul-tea: #004AAD;
+            --fundo-neutro: #f4f7f6; 
+            --branco: #ffffff;
+            --texto: #333333;
+            --borda: #e0e0e0;
+        }
+
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: var(--fundo-neutro); 
+            margin: 0; 
+            color: var(--texto);
+        }
+
+        .container { max-width: 600px; margin: auto; padding: 20px; }
+
+        /* Tela de Login */
+        #login-screen {
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; height: 100vh; text-align: center;
+        }
+
+        .auth-card {
+            background: var(--branco); padding: 40px; border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); width: 90%; max-width: 400px;
+        }
+
+        input {
+            width: 100%; padding: 12px; margin: 10px 0;
+            border: 1px solid var(--borda); border-radius: 8px; box-sizing: border-box;
+        }
+
+        .btn-principal {
+            background-color: var(--azul-tea); color: white; border: none;
+            padding: 15px; width: 100%; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 10px;
+        }
+
+        .btn-visitante {
+            background: none; border: none; color: var(--azul-tea); 
+            text-decoration: underline; cursor: pointer; font-size: 0.9rem;
+        }
+
+        /* Tela Principal */
+        #main-content { display: none; }
+
+        .navbar {
+            background: var(--branco); padding: 15px 20px; display: flex;
+            justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--borda); position: sticky; top: 0; z-index: 1000;
+        }
+
+        .btn-sair {
+            background: #ffeded; color: #d32f2f; border: 1px solid #ffcdd2;
+            padding: 8px 15px; border-radius: 5px; cursor: pointer;
+        }
+
+        /* Cards */
+        .card { 
+            background: var(--branco); border-radius: 15px; overflow: hidden; 
+            margin-bottom: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid var(--borda);
+        }
+
+        .info { padding: 20px; }
+        .tag { 
+            background: #e1f5fe; color: #01579b; padding: 6px 12px; 
+            border-radius: 20px; font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 10px;
+        }
+
+        img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; background: #ddd; }
+        
+        h2 { margin: 0 0 10px 0; font-size: 1.3rem; color: var(--azul-tea); }
+        .desc { color: #666; font-size: 0.9rem; margin-bottom: 10px; }
+        .status { color: #2e7d32; font-weight: bold; font-size: 0.85rem; display: block; }
+
+        /* Seção de Comentários */
+        .comments-section { background: #fafafa; padding: 15px 20px; border-top: 1px solid var(--borda); }
+        .comment-item { font-size: 0.85rem; margin-bottom: 8px; border-bottom: 1px dotted #ccc; padding-bottom: 5px; color: #555; }
+        .comment-item strong { color: var(--azul-tea); }
+        
+        .input-group { display: flex; gap: 5px; margin-top: 10px; }
+        .input-group input { margin: 0; font-size: 0.8rem; height: 35px; }
+        .input-group button { background: var(--azul-tea); color: white; border: none; border-radius: 5px; padding: 0 15px; cursor: pointer; }
+        
+        .visitante-msg { font-size: 0.8rem; color: #888; font-style: italic; text-align: center; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="auth-card">
+            <h1 style="color: var(--azul-tea); margin-bottom: 5px;">🧩 Lazer TEA</h1>
+            <p style="margin-bottom: 20px;">Ambientes pensados para todos</p>
+            <input type="text" id="user-name" placeholder="Nome de Usuário">
+            <input type="email" id="user-email" placeholder="E-mail">
+            <input type="password" id="user-pin" placeholder="Senha (4 dígitos)" maxlength="4">
+            <button class="btn-principal" onclick="entrar(true)">Entrar / Criar Conta</button>
+            <button class="btn-visitante" onclick="entrar(false)">Entrar como visitante (sem login)</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <nav class="navbar">
+            <div id="nav-user-box" style="font-weight: bold; color: var(--azul-tea);">
+                👤 <span id="display-name">Visitante</span>
+            </div>
+            <button class="btn-sair" onclick="sair()">Sair</button>
+        </nav>
+
+        <div class="container">
+            <div class="card">
+                <div class="info">
+                    <img src="c:\Users\aluno.areias\Pictures\parque ibirapuera.webp" alt="Parque Ibirapuera">
+                    <span class="tag">🍃 Baixo Ruído</span>
+                    <h2>Parque Ibirapuera (Área Norte)</h2>
+                    <p class="desc">Área mais tranquila do parque, ideal para evitar sobrecarga sensorial.</p>
+                    <span class="status">✅ Espaço amplo e calmo</span>
+                </div>
+                <div class="comments-section">
+                    <div id="list-1">
+                        <div class="comment-item"><strong>Marcos:</strong> "Fomos no domingo de manhã e estava super silencioso. Recomendo!"</div>
+                        <div class="comment-item"><strong>Julia:</strong> "A equipe de segurança foi muito compreensiva quando meu filho teve um início de crise."</div>
+                    </div>
+                    <div class="comment-form-container" id="form-1">
+                        <div class="input-group">
+                            <input type="text" id="input-1" placeholder="Escreva sua experiência...">
+                            <button onclick="comentar(1)">Postar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="info">
+                    <img src="c:\Users\aluno.areias\Pictures\kinoplex.jpg" alt="Cinema">
+                    <span class="tag">💡 Luz Suave</span>
+                    <h2>Cinema Adaptado - Kinoplex Itaim</h2>
+                    <p class="desc">Sessões com iluminação reduzida e som mais baixo.</p>
+                    <span class="status">✅ Ambiente inclusivo e acolhedor</span>
+                </div>
+                <div class="comments-section">
+                    <div id="list-2">
+                        <div class="comment-item"><strong>Renata:</strong> "Primeira vez que conseguimos terminar um filme inteiro. Ambiente nota 10!"</div>
+                    </div>
+                    <div class="comment-form-container" id="form-2">
+                        <div class="input-group">
+                            <input type="text" id="input-2" placeholder="Escreva sua experiência...">
+                            <button onclick="comentar(2)">Postar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="info">
+                    <img src="c:\Users\aluno.areias\Pictures\restaurante bio.webp" alt="Restaurante Bio">
+                    <span class="tag">🍽️ Ambiente Calmo</span>
+                    <h2>Restaurante Bio</h2>
+                    <p class="desc">Ambiente com música baixa, iluminação natural e pouco movimento.</p>
+                    <span class="status">✅ Ideal para refeições sem sobrecarga</span>
+                </div>
+                <div class="comments-section">
+                    <div id="list-3">
+                        <div class="comment-item"><strong>Pedro:</strong> "Comida excelente e o tempo de espera é curto, o que ajuda muito quem tem TEA."</div>
+                    </div>
+                    <div class="comment-form-container" id="form-3">
+                        <div class="input-group">
+                            <input type="text" id="input-3" placeholder="Escreva sua experiência...">
+                            <button onclick="comentar(3)">Postar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="info">
+                    <img src="c:\Users\aluno.areias\Pictures\bistrô charlo.webp" alt="Bistrô Charlô">
+                    <span class="tag">🔇 Silencioso</span>
+                    <h2>Bistrô Charlô</h2>
+                    <p class="desc">Espaço mais reservado, com ambiente controlado e tranquilo.</p>
+                    <span class="status">✅ Pouca movimentação</span>
+                </div>
+                <div class="comments-section">
+                    <div id="list-4">
+                        <div class="comment-item"><strong>Aline:</strong> "As mesas são bem afastadas umas das outras, dando privacidade e calma."</div>
+                    </div>
+                    <div class="comment-form-container" id="form-4">
+                        <div class="input-group">
+                            <input type="text" id="input-4" placeholder="Escreva sua experiência...">
+                            <button onclick="comentar(4)">Postar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let nomeUsuario = "";
+        let logado = false;
+
+        function entrar(comLogin) {
+            if (comLogin) {
+                let nomeInput = document.getElementById('user-name').value;
+                if (nomeInput.trim() === "") {
+                    alert("Por favor, digite seu nome!");
+                    return;
+                }
+                nomeUsuario = nomeInput;
+                logado = true;
+            } else {
+                nomeUsuario = "Visitante";
+                logado = false;
+            }
+
+            // Configuração da interface
+            document.getElementById('display-name').innerText = nomeUsuario;
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+
+            // Se for visitante, esconde os formulários de comentário
+            const formulários = document.querySelectorAll('.comment-form-container');
+            formulários.forEach(f => {
+                if (!logado) {
+                    f.innerHTML = "<p class='visitante-msg'>Faça login para postar uma avaliação.</p>";
+                }
+            });
+        }
+
+        function sair() {
+            location.reload(); // Reinicia o app para voltar ao login
+        }
+
+        function comentar(id) {
+            let input = document.getElementById('input-' + id);
+            let lista = document.getElementById('list-' + id);
+            
+            if (input.value.trim() !== "") {
+                let item = document.createElement('div');
+                item.className = 'comment-item';
+                item.innerHTML = `<strong>${nomeUsuario}:</strong> ${input.value}`;
+                lista.appendChild(item);
+                input.value = "";
+            }
+        }
+    </script>
+</body>
+</html>
